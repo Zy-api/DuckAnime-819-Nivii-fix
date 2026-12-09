@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- 备份用户偏好，但排除登录态与会员凭据：token 30 天有效且不绑设备，
+         随云备份/换机迁移复制出去等于把账号一并交出去。 -->
+    <include domain="sharedpref" path="." />
+    <exclude domain="sharedpref" path="rh_auth.xml" />
+    <exclude domain="sharedpref" path="rh_member.xml" />
+    <exclude domain="sharedpref" path="rh_member_hist.xml" />
+</full-backup-content>

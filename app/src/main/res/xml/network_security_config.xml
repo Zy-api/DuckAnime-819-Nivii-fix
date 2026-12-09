@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网络安全配置（安全加固）：
+  - 基础域（base-config）：允许明文，保证第三方聚合源 / BT 下载源（多为 http）可用，
+    这是这类聚合 App 的现实需求，全局关闭明文会导致绝大多数源失效。
+  - 关键域单独设 cleartextTrafficPermitted="false"，强制 https：
+    更新源、会员/登录后端、验证码服务、GitHub —— 这些一旦被中间人降级，
+    就能塞进假更新包（配合 REQUEST_INSTALL_PACKAGES 直接安装）或伪造登录态。
+  这样既堵住「假更新包 / 假登录」的致命链路，又不牺牲第三方源可用性。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- 更新源：必须 https，防止中间人替换更新包 -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">a80d8136a74cdf9d8.app.workbuddy.host</domain>
+        <domain includeSubdomains="true">raw.githubusercontent.com</domain>
+        <domain includeSubdomains="true">github.com</domain>
+    </domain-config>
+
+    <!-- 会员 / 登录 / 更新后端：必须 https，防止伪造登录态与积分篡改 -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">resourcehub.zy-api.deno.net</domain>
+        <domain includeSubdomains="true">zy-api.deno.net</domain>
+    </domain-config>
+
+    <!-- 验证码服务：必须 https，防止 OTP 被截获 -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.emailjs.com</domain>
+        <domain includeSubdomains="true">dashboard.emailjs.com</domain>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <!-- 云备份/设备迁移均排除登录态与会员凭据，避免 token/激活码被复制到新设备。 -->
+    <cloud-backup>
+        <include domain="sharedpref" path="." />
+        <exclude domain="sharedpref" path="rh_auth.xml" />
+        <exclude domain="sharedpref" path="rh_member.xml" />
+        <exclude domain="sharedpref" path="rh_member_hist.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="." />
+        <exclude domain="sharedpref" path="rh_auth.xml" />
+        <exclude domain="sharedpref" path="rh_member.xml" />
+        <exclude domain="sharedpref" path="rh_member_hist.xml" />
+    </device-transfer>
+</data-extraction-rules>

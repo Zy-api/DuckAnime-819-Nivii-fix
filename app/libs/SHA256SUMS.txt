@@ -1,0 +1,6 @@
+# 第三方 AAR 完整性校验清单（供应链安全）
+# 用法：在 app/ 目录执行  sha256sum -c libs/SHA256SUMS.txt
+# 这些 aar 来自广告 SDK 官方发行包，升级时须人工核对来源后更新本文件。
+1e2ee3f7320b24e7eced1c7091c26c7503c3250fdd5e67ec741a00b88c04e026  libs/ms-sdk_3.0.6.13_release.aar
+72e0a610f86d1ab2c89ea4d0a83356f8bd6476aa6e3ab296e99a0772300f3b44  libs/wind-common-2.1.1.aar
+edec96e37eee904ac09d61b5617532450e521ae35ff4a737477763f4d5cc7eb7  libs/wind-sdk-4.25.86.aar
